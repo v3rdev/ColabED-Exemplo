@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<!-- lang define o idioma da página (ajuda leitores de tela e tradutores) -->
+<html lang="pt-BR">
+
+<head>
+  <!-- codificação de caracteres: garante acentos e cedilha corretos -->
+  <meta charset="UTF-8">
+
+  <!-- viewport: faz a página usar a largura real do aparelho (design responsivo) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>ColabED Exemplo</title>
+
+  <!-- =========================================================
+       FONTES (Google Fonts)
+       ========================================================= -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- =========================================================
+       CSS DO PROJETO
+       Carrega styles.css: aplica o estilo editorial, a caixa .quadro,
+       o estilo das postagens (.postagem) e do editor (.editor)
+       ========================================================= -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- =========================================================
+       JAVASCRIPT DO PROJETO
+       defer: baixa em paralelo e só executa depois que o HTML foi
+       todo interpretado — garante que os getElementById encontrem
+       #postagens, #entradaTitulo, #entradaCorpo e #postar
+       ========================================================= -->
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <!-- =========================================================
+       CABEÇALHO EDITORIAL (.palco)
+       Apenas apresentação estática.
+       ========================================================= -->
+  <main class="palco">
+    <p class="rotulo">UFRJ · CAXIAS</p>
+
+    <h1 class="titulo">
+      Colab<em>ED</em>
+      <br>
+    </h1>
+    <p>Ambiente de <em>pesquisa</em> colaborativa.</p>
+  </main>
+
+  <!-- =========================================================
+       EDITOR DE POSTAGENS (.editor)
+       Funcionalidade: formulário onde o usuário escreve o título
+       e o corpo de uma nova postagem e clica em "Incorporar postagem".
+       - class="editor": estilo em coluna (flex), rótulos em Inter
+         caixa alta, campos com borda e botão pill
+       - id="editor": NÃO é usado pelo JS nesta versão (o JS usa
+         #postagens); mantido só como referência/estilização opcional
+       Os ids dos campos são lidos pelo script.js no clique do botão.
+       ========================================================= -->
+  <div id="editor" class="editor">
+
+    <!-- label + for: clicar no rótulo foca o campo e leitores de tela
+         associam o rótulo ao input de id="entradaTitulo" -->
+    <label for="entradaTitulo">Escreva o título da postagem:</label>
+    <!-- campo de título: type="text" (uma linha só) -->
+    <input id="entradaTitulo" type="text" placeholder="Digite aqui o título...">
+
+    <!-- idem para o corpo -->
+    <label for="entradaCorpo">Escreva a postagem:</label>
+    <!-- textarea: campo multilinha; rows="3" define a altura inicial;
+         as quebras de linha digitadas são preservadas no parágrafo
+         (.postagem-corpo tem white-space: pre-wrap no CSS) -->
+    <textarea id="entradaCorpo" rows="3" placeholder="Digite aqui o novo texto..."></textarea>
+
+    <!-- type="button": evita comportamento de envio de formulário;
+         id="postar": é o botão que o script.js escuta no evento click -->
+    <button id="postar" type="button">Incorporar postagem</button>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,198 @@
+/* =========================================================
+   1. Base e tokens
+   ========================================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* Paleta editorial */
+  --fundo: #f8f7f4;   /* creme suave */
+  --tinta: #141414;   /* quase preto */
+  --cinza: #73716c;   /* itálico/subtítulos */
+  --linha: #d9d6cf;   /* bordas e divisores */
+  --branco: #ffffff;
+
+  /* Tipografia: serifada display + sans para micro-rótulos */
+  --fonte-display: "Cormorant Garamond", Georgia, serif;
+  --fonte-ui: "Inter", system-ui, -apple-system, sans-serif;
+
+  font-size: 125%; /* base 20px (padrão do navegador é 16px) */
+}
+
+body {
+  margin: 0;
+  padding: 3rem 1.5rem;
+  font-family: var(--fonte-display);
+  font-size: 1rem;        /* herda os 20px do html */
+  line-height: 1.5;
+  background: var(--fundo);
+  color: var(--tinta);
+  text-align: center;
+}
+
+/* =========================================================
+   2. Cabeçalho editorial (.palco)
+   ========================================================= */
+
+
+/* Subtítulo editorial abaixo do título */
+.subtitulo {
+  margin: 1.1rem 0 0;
+  font-family: var(--fonte-display);
+  font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--tinta);
+}
+
+.subtitulo em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--cinza);
+}
+
+
+
+.palco {
+  max-width: 640px;
+  margin: 0 auto 3rem;
+}
+
+.rotulo {
+  margin: 0 0 1rem;
+  font-family: var(--fonte-ui);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cinza);
+}
+
+.titulo {
+  margin: 0;
+  font-family: var(--fonte-display);
+  font-weight: 400;
+  font-size: clamp(2.25rem, 6vw, 3.75rem); /* 45px → 75px */
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.titulo em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--cinza);
+}
+
+/* =========================================================
+   3. Postagem individual (criada pelo JS)
+   Cada postagem é um cartão irmão de #editor
+   ========================================================= */
+.postagem {
+  max-width: 640px;
+  margin: 0 auto 1rem;         /* centraliza e separa do próximo post */
+  padding: 1.5rem 2rem;
+  text-align: left;            /* sobrescreve o center do body */
+  background: var(--branco);
+  border: 1px solid var(--linha);
+}
+
+.postagem-titulo {
+  margin: 0 0 0.5rem;
+  font-family: var(--fonte-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.postagem-corpo {
+  margin: 0;
+  font-family: var(--fonte-display);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: #2a2825;
+  white-space: pre-wrap;      /* preserva quebras de linha do textarea */
+  overflow-wrap: break-word;  /* evita estouro com palavras longas */
+}
+
+/* =========================================================
+   4. Editor
+   ========================================================= */
+.editor {
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  text-align: left;
+}
+
+.editor label {
+  font-family: var(--fonte-ui);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cinza);
+}
+
+.editor input,
+.editor textarea {
+  font-family: var(--fonte-display);
+  font-size: 1rem;
+  line-height: 1.4;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--linha);
+  background: var(--branco);
+  color: var(--tinta);
+}
+
+.editor textarea {
+  resize: vertical;
+  min-height: 6rem;
+}
+
+.editor input:focus-visible,
+.editor textarea:focus-visible {
+  outline: 2px solid var(--tinta);
+  outline-offset: 2px;
+  border-color: var(--tinta);
+}
+
+.editor button {
+  align-self: flex-start;
+  font-family: var(--fonte-ui);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0.9rem 1.75rem;
+  border-radius: 999px;           /* formato pill */
+  border: 1px solid var(--tinta);
+  background: var(--tinta);
+  color: var(--branco);
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.editor button:hover {
+  background: #2a2a2a;
+  transform: translateY(-1px);
+}
+
+.editor button:focus-visible {
+  outline: 2px solid var(--tinta);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   5. Responsivo
+   ========================================================= */
+@media (max-width: 600px) {
+  .postagem {
+    padding: 1.25rem;
+  }
+
+  .editor button {
+    align-self: stretch;   /* botão ocupa a largura toda no mobile */
+  }
+}
