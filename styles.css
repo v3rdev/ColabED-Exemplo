@@ -21,8 +21,9 @@ html {
 }
 
 body {
+  border: 2px solid red;
   margin: 0;
-  padding: 3rem 1.5rem;
+  padding: 1rem 1rem;
   font-family: var(--fonte-display);
   font-size: 1rem;        /* herda os 20px do html */
   line-height: 1.5;
@@ -32,6 +33,9 @@ body {
 }
 
 ul {
+  margin: 0;
+  padding: 0;
+  border: 2px solid red;
   display: flex;
   justify-content: space-between;
   list-style: none;
@@ -40,7 +44,9 @@ ul {
 }
 
 a {
-  color: black;
+  border: 2px solid red;
+  font-family: var(--fonte-ui);
+  color: var(--tinta);
   text-decoration: none;
 }
 
@@ -51,12 +57,14 @@ a {
 
 
 .palco {
+  border: 2px solid red;
   max-width: 640px;
   margin: 0 auto 3rem;
 }
 
 
 .rotulo {
+  border: 2px solid red;
   margin: 0 0 1rem;
   font-family: var(--fonte-ui);
   font-size: 0.7rem;
@@ -86,12 +94,13 @@ a {
    Cada postagem é um cartão irmão de #editor
    ========================================================= */
 .postagem {
+  border: 2px solid blue;
   max-width: 640px;
   margin: 0 auto 1rem;         /* centraliza e separa do próximo post */
   padding: 1.5rem 2rem;
   text-align: left;            /* sobrescreve o center do body */
   background: var(--branco);
-  border: 1px solid var(--linha);
+  /* border: 1px solid var(--linha); */
 }
 
 .postagem-titulo {
@@ -179,6 +188,15 @@ a {
 .editor button:focus-visible {
   outline: 2px solid var(--tinta);
   outline-offset: 3px;
+}
+
+footer {
+  border: 2px solid red;
+  max-width: 640px;
+  margin: 3rem auto 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.7rem;
+  color: var(--cinza);
 }
 
 /* =========================================================
